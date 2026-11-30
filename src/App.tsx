@@ -218,7 +218,7 @@ export default function App() {
       <Nav />
       <main>
         {/* ============================== HERO ============================== */}
-        <IslandHero islands={ISLANDS} wordmark="pharma" fallbackImage={img("archipelago")} onNavigate={scrollToId}>
+        <IslandHero islands={ISLANDS} wordmark="pharmacology" fallbackImage={img("archipelago")} onNavigate={scrollToId}>
           <div className="mx-auto flex h-full max-w-[1240px] flex-col justify-end px-5 pb-24 sm:px-8">
             <p className="mb-5 flex items-center gap-3 text-[13px] font-medium opacity-65">
               <span className="h-px w-8 bg-current" /> {institute.nameZh} · {institute.edition}
