@@ -39,7 +39,7 @@ const at = (deg: number, y: number, r = RING): [number, number, number] => [
 
 const ISLANDS: IslandSpot[] = [
   { id: "welcome", kind: "home", num: "01", label: "迎新碼頭", labelEn: "Welcome", section: "welcome", position: [0, 0, 0], radius: 2.2, summary: "所長的話、教育宗旨，以及本所培養的四大核心能力：知識、邏輯、語文、品德。" },
-  { id: "faculty", kind: "lab", num: "02", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "神經、心血管、發炎／免疫三大研究領域，8 位專任師資與講座教授。" },
+  { id: "faculty", kind: "lab", num: "02", label: "師資研究島", labelEn: "Faculty", section: "faculty", position: at(15, 0.6), radius: 1.35, summary: "神經、心血管、發炎／免疫三大研究領域，7 位專任師資。" },
   { id: "courses", kind: "academy", num: "03", label: "課程書院", labelEn: "Courses", section: "courses", position: at(66, -0.4), radius: 1.35, summary: "必修 19 ＋ 選修 11，最低畢業 30 學分；建議先修哪些課。" },
   { id: "advisor", kind: "lighthouse", num: "04", label: "導師燈塔", labelEn: "Advisor", section: "advisor", position: at(117, 0.4), radius: 1.25, summary: "開學前選指導教授：先參觀實驗室，再填 5 個志願。" },
   { id: "seminar", kind: "seminar", num: "05", label: "專題講堂", labelEn: "Seminar", section: "seminar", position: at(168, -0.6), radius: 1.35, summary: "每學期 1～2 次專題報告，報告前 4 週找老師、前 1 週公布摘要。" },
