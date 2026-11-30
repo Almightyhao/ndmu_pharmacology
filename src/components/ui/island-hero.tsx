@@ -56,8 +56,18 @@ export interface IslandHeroProps {
   className?: string
 }
 
-/** distance that fits the whole ring for a given viewport aspect */
-const overviewRadius = (aspect: number) => (aspect < 0.8 ? 40 : aspect < 1.2 ? 32 : 27)
+const FOV = 34
+const tanHalf = Math.tan(((FOV / 2) * Math.PI) / 180)
+/** half-width (world units) the overview must show: ring radius + island + pin labels */
+const RING_HALF_WIDTH = 9.8
+
+/**
+ * Camera distance that fits the whole ring horizontally for this viewport.
+ * Wide screens are limited by height (27), portrait phones by width.
+ */
+const overviewRadius = (aspect: number) => Math.max(27, RING_HALF_WIDTH / (tanHalf * aspect))
+/** focus distance: keep the focused island (≈ 2.6 wide incl. label) inside narrow screens */
+const focusRadius = (aspect: number, home: boolean) => Math.max(home ? 13 : 10.5, (home ? 3.4 : 2.4) / (tanHalf * aspect))
 
 const OVERVIEW = { radius: 26, phi: 1.02, theta: 0.65, target: new THREE.Vector3(0, 0.2, 0) }
 
@@ -133,7 +143,7 @@ export function IslandHero({
 
     const scene = new THREE.Scene()
     scene.fog = new THREE.Fog(0xe6ebf0, 30, 62)
-    const camera = new THREE.PerspectiveCamera(34, wrap.clientWidth / wrap.clientHeight, 0.1, 120)
+    const camera = new THREE.PerspectiveCamera(FOV, wrap.clientWidth / wrap.clientHeight, 0.1, 120)
 
     const built = buildArchipelago(islandsRef.current)
     scene.add(built.root)
@@ -153,6 +163,9 @@ export function IslandHero({
       const h = wrap.clientHeight
       const aspect = w / h
       const r = overviewRadius(aspect)
+      const fog = scene.fog as THREE.Fog
+      fog.near = r * 1.1
+      fog.far = r * 2.4
       if (!L.selectedId) L.goal.radius = r
       return r
     }
@@ -164,7 +177,7 @@ export function IslandHero({
       const h = wrap.clientHeight
       const wide = w / h > 1.2
       if (L.selectedId) return wide ? [w * (w >= 1280 ? 0.16 : 0.1), h * 0.04] : [0, h * 0.18]
-      return wide ? [-w * (w >= 1280 ? 0.05 : 0.07), h * 0.08] : [0, h * 0.16]
+      return wide ? [-w * (w >= 1280 ? 0.05 : 0.07), h * 0.08] : [0, h * 0.2]
     }
     const off = { x: 0, y: 0 }
     {
@@ -209,7 +222,7 @@ export function IslandHero({
       if (!e.ctrlKey && !L.hovered) return
       if (!e.ctrlKey && performance.now() - L.lastInteraction > 2500) return
       e.preventDefault()
-      L.goal.radius = THREE.MathUtils.clamp(L.goal.radius + e.deltaY * 0.01, 6, 34)
+      L.goal.radius = THREE.MathUtils.clamp(L.goal.radius + e.deltaY * 0.01, 6, 90)
       L.lastInteraction = performance.now()
     }
     wrap.addEventListener("pointerdown", onDown)
@@ -376,7 +389,8 @@ export function IslandHero({
     theta = L.goal.theta + ((((theta - L.goal.theta) % twoPi) + twoPi + Math.PI) % twoPi) - Math.PI
     L.goal.theta = theta
     L.goal.phi = 0.98
-    L.goal.radius = spot.kind === "home" ? 13 : 10.5
+    const asp = wrapRef.current ? wrapRef.current.clientWidth / wrapRef.current.clientHeight : 1.6
+    L.goal.radius = focusRadius(asp, spot.kind === "home")
   }, [])
 
   React.useEffect(() => {
@@ -405,9 +419,10 @@ export function IslandHero({
       {/* giant faint wordmark behind the islands (Forma) */}
       <div
         aria-hidden
+        style={{ fontSize: `${Math.min(21, 150 / Math.max(wordmark.length, 1))}vw` }}
         className={cn(
-          "pointer-events-none absolute inset-x-0 top-[13%] -z-10 text-center font-sans font-semibold leading-none tracking-[-0.06em] transition-colors duration-700",
-          "text-[26vw] md:text-[21vw]",
+          "pointer-events-none absolute inset-x-0 -z-10 whitespace-nowrap text-center font-sans font-semibold leading-none tracking-[-0.06em] transition-colors duration-700",
+          "top-[16%] md:top-[13%]",
           dark ? "text-white/[0.04]" : "text-black/[0.045]",
         )}
       >
@@ -582,7 +597,7 @@ export function IslandHero({
             type="button"
             onClick={() => focus(null)}
             className={cn(
-              "flex h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold backdrop-blur-xl",
+              "flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-xs font-semibold backdrop-blur-xl",
               dark ? "bg-white/10 text-white ring-1 ring-white/10" : "bg-white/70 ring-1 ring-black/5",
             )}
           >
