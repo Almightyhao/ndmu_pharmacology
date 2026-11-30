@@ -655,7 +655,7 @@ export default function App() {
           <span>
             內容整理自《{institute.nameZh}研究生學習手冊》115 學年度版；如有異動以所辦最新公告為準。
           </span>
-          <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
+        
         </div>
       </footer>
     </>
