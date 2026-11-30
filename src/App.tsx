@@ -129,7 +129,7 @@ function SectionHead({
   dark?: boolean
 }) {
   return (
-    <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+    <div className="grid items-end gap-4 sm:gap-8 lg:grid-cols-[1fr_auto]">
       <div>
         <Label n={n} dark={dark}>
           {label}
@@ -141,7 +141,7 @@ function SectionHead({
         </h2>
         {lead && <p className={cn("reveal mt-6 max-w-[58ch] text-[16px] leading-[1.85]", dark ? "text-white/65" : "text-muted")}>{lead}</p>}
       </div>
-      <div className="relative mx-auto w-[min(340px,78vw)]">
+      <div className="relative mx-auto w-[min(220px,58vw)] sm:w-[min(340px,78vw)]">
         {dark && <div className="absolute inset-10 rounded-full bg-sea/25 blur-3xl" />}
         <Plate k={plate} alt="" className={cn("relative w-full", !dark && "mix-blend-multiply")} />
       </div>
@@ -221,9 +221,12 @@ export default function App() {
         <IslandHero islands={ISLANDS} wordmark="pharmacology" fallbackImage={img("archipelago")} onNavigate={scrollToId}>
           <div className="mx-auto flex h-full max-w-[1240px] flex-col justify-end px-5 pb-24 sm:px-8">
             <p className="mb-5 flex items-center gap-3 text-[13px] font-medium opacity-65">
-              <span className="h-px w-8 bg-current" /> {institute.nameZh} · {institute.edition}
+              <span className="h-px w-6 shrink-0 bg-current sm:w-8" />
+              <span>
+                <span className="hidden sm:inline">國防醫學大學 </span>藥理學研究所 · {institute.edition}
+              </span>
             </p>
-            <h1 className="max-w-[13ch] text-[clamp(2.8rem,7.6vw,6.8rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+            <h1 className="max-w-[13ch] text-[clamp(2.2rem,7.6vw,6.8rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
               歡迎登島，
               <br />
               <span className="font-serif font-normal italic tracking-[-0.01em]">新生的兩年航線。</span>
@@ -253,7 +256,7 @@ export default function App() {
             <SectionHead n="01" label="迎新碼頭 · Welcome" title="恭喜加入" em="藥理所的大家庭。" plate="island-welcome" />
 
             <div className="mt-14 grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-              <article className="reveal rounded-[30px] bg-white p-7 sm:p-10">
+              <article className="reveal rounded-[26px] bg-white p-5 sm:rounded-[30px] sm:p-10">
                 <p className="text-[13px] text-muted">所長的話（節錄）</p>
                 <blockquote className="mt-4 font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-ink">
                   「{welcome.quote}」
@@ -398,11 +401,11 @@ export default function App() {
                 ["選修", credits.elective],
                 ["最低畢業", credits.total],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-[26px] bg-white p-5 sm:p-7">
+                <div key={k} className="rounded-[22px] bg-white p-4 sm:rounded-[26px] sm:p-7">
                   <p className="text-[13px] text-muted">{k}</p>
-                  <p className="mt-6 text-[clamp(2.4rem,6vw,4.4rem)] font-semibold leading-none tracking-tight">
+                  <p className="mt-4 text-[clamp(2.2rem,6vw,4.4rem)] font-semibold leading-none tracking-tight sm:mt-6">
                     {v}
-                    <span className="ml-1 text-base font-medium text-muted">學分</span>
+                    <span className="mt-1 block text-[13px] font-medium tracking-normal text-muted sm:ml-1 sm:mt-0 sm:inline sm:text-base">學分</span>
                   </p>
                 </div>
               ))}
@@ -597,12 +600,12 @@ export default function App() {
             <p className="reveal flex items-center gap-3 text-[13px] font-medium text-white/70">
               <span className="h-px w-8 bg-white/40" /> 有問題？找所辦
             </p>
-            <h2 className="reveal mt-6 max-w-[16ch] text-[clamp(2.4rem,5.6vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
+            <h2 className="reveal mt-6 text-[clamp(1.9rem,5.6vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
               入寶山，<span className="font-serif font-normal italic">勿空手還。</span>
             </h2>
 
-            <div className="mt-12 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
-              <div className="reveal rounded-[26px] bg-white/10 p-7 ring-1 ring-white/15 backdrop-blur-md">
+            <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.2fr]">
+              <div className="reveal rounded-[26px] bg-white/10 p-5 ring-1 sm:p-7 ring-white/15 backdrop-blur-md">
                 <p className="flex items-center gap-2 text-2xl font-semibold">
                   <Phone className="h-5 w-5" /> {institute.phone}
                 </p>
@@ -623,10 +626,22 @@ export default function App() {
                   ))}
                 </div>
               </div>
-              <div className="reveal rounded-[26px] bg-white p-6 text-ink sm:p-7">
+              <div className="reveal rounded-[26px] bg-white p-5 text-ink sm:p-7">
                 <h3 className="text-xl font-semibold">分機與辦公室</h3>
                 <p className="mt-1 text-[14px] text-muted">總機 {institute.phone} 轉分機</p>
-                <table className="mt-4 w-full text-left text-[14px]">
+                {/* phones: one row per line, number + room underneath */}
+                <ul className="mt-4 divide-y divide-ink/8 sm:hidden">
+                  {extensions.map((e) => (
+                    <li key={e.who + e.room} className={cn("py-2.5", e.sub && "pl-4")}>
+                      <p className={cn(e.sub ? "text-[13px] text-muted" : "text-[15px] font-medium")}>{e.who}</p>
+                      <p className="mt-0.5 flex flex-wrap gap-x-4 text-[13px] tabular-nums text-ink/70">
+                        {e.ext && <span>分機 {e.ext}</span>}
+                        <span>房號 {e.room}</span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <table className="mt-4 hidden w-full text-left text-[14px] sm:table">
                   <thead>
                     <tr className="border-b border-ink/15 text-muted">
                       <th className="py-2 font-medium">單位／人員</th>
@@ -655,7 +670,7 @@ export default function App() {
           <span>
             內容整理自《{institute.nameZh}研究生學習手冊》115 學年度版；如有異動以所辦最新公告為準。
           </span>
-         
+          
         </div>
       </footer>
     </>
