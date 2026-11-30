@@ -636,8 +636,8 @@ export default function App() {
                   </thead>
                   <tbody>
                     {extensions.map((e) => (
-                      <tr key={e.who} className="border-b border-ink/8">
-                        <td className="py-2.5 pr-3">{e.who}</td>
+                      <tr key={e.who + e.room} className={cn("border-b border-ink/8", e.sub && "text-muted")}>
+                        <td className={cn("py-2.5 pr-3", e.sub ? "pl-4 text-[13px]" : "font-medium")}>{e.who}</td>
                         <td className="whitespace-nowrap py-2.5 text-right tabular-nums">{e.ext}</td>
                         <td className="whitespace-nowrap py-2.5 pl-3 text-right tabular-nums">{e.room}</td>
                       </tr>
@@ -655,7 +655,7 @@ export default function App() {
           <span>
             內容整理自《{institute.nameZh}研究生學習手冊》115 學年度版；如有異動以所辦最新公告為準。
           </span>
-        
+          <span>插圖以 Higgsfield 生成 · 3D 群島以 Three.js 製作</span>
         </div>
       </footer>
     </>
